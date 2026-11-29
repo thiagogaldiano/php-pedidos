@@ -5,6 +5,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends librdkafka-dev unzip \
     && pecl install rdkafka-6.0.5 \
     && docker-php-ext-enable rdkafka \
+    && docker-php-ext-install pcntl \
     && rm -rf /var/lib/apt/lists/* /tmp/pear
 WORKDIR /app
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
